@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OndaMusic — Sua música, na sua onda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --bg-soft:#0b0b0d;
+    --card:#141417;
+    --card-line:#222227;
+    --txt:#f4f4f6;
+    --txt-dim:#9a9aa3;
+    --neon:#1ed760;
+    --neon-deep:#0fb24a;
+    --roxo:#a855f7;
+    --roxo-deep:#7c3aed;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:'Outfit',sans-serif;
+    overflow-x:hidden;
+    line-height:1.55;
+  }
+  h1,h2,h3,.display{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Onda accent ---------- */
+  .grad-text{
+    background:linear-gradient(90deg,var(--neon),var(--roxo));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Sora';font-weight:800;font-size:21px}
+  .brand .ring{
+    width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#e9ffe9,#bdeccb);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand .ring span{display:flex;gap:2px;align-items:flex-end;height:15px}
+  .brand .ring span i{display:block;width:3px;border-radius:2px;background:var(--neon-deep)}
+  .brand .ring span i:nth-child(1){height:7px}
+  .brand .ring span i:nth-child(2){height:13px}
+  .brand .ring span i:nth-child(3){height:9px}
+  .brand .ring span i:nth-child(4){height:15px}
+  .nav-links{display:flex;gap:30px;align-items:center;font-size:15px;color:var(--txt-dim);font-weight:500}
+  .nav-links a:hover{color:var(--txt)}
+  .nav-cta{
+    background:var(--neon);color:#04210f;font-weight:600;
+    padding:10px 20px;border-radius:30px;font-size:14px;
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,215,96,.35)}
+  .nav-burger{display:none;font-size:26px;color:var(--txt)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:160px 0 90px;overflow:hidden}
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(60% 60% at 78% 12%,rgba(168,85,247,.18),transparent 60%),
+      radial-gradient(55% 55% at 12% 80%,rgba(30,215,96,.16),transparent 60%);
+  }
+  .equalizer{
+    position:absolute;bottom:0;left:0;right:0;height:240px;z-index:0;
+    display:flex;align-items:flex-end;justify-content:center;gap:6px;
+    opacity:.18;pointer-events:none;
+  }
+  .equalizer i{
+    width:10px;border-radius:5px 5px 0 0;
+    background:linear-gradient(var(--neon),var(--roxo));
+    animation:eq 1.4s ease-in-out infinite;
+  }
+  @keyframes eq{0%,100%{height:18px}50%{height:160px}}
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--neon);
+    border:1px solid rgba(30,215,96,.3);border-radius:30px;
+    padding:7px 15px;margin-bottom:26px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+  .hero h1{font-size:clamp(42px,6vw,68px);font-weight:800;line-height:1.02}
+  .hero p.lead{font-size:19px;color:var(--txt-dim);margin:24px 0 34px;max-width:520px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{
+    background:var(--neon);color:#04210f;font-weight:700;font-size:16px;
+    padding:15px 30px;border-radius:34px;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(30,215,96,.4)}
+  .btn-ghost{
+    border:1px solid rgba(255,255,255,.18);color:var(--txt);font-weight:600;font-size:16px;
+    padding:15px 28px;border-radius:34px;transition:border-color .2s,background .2s;
+  }
+  .btn-ghost:hover{border-color:var(--neon);background:rgba(30,215,96,.06)}
+  .hero-stats{display:flex;gap:34px;margin-top:46px}
+  .hero-stats .s b{font-family:'Sora';font-size:26px;font-weight:800;display:block}
+  .hero-stats .s span{font-size:13px;color:var(--txt-dim)}
+
+  /* phone mock in hero */
+  .phone{
+    position:relative;width:280px;margin:0 auto;
+    border:11px solid #1b1b1f;border-radius:42px;
+    background:#000;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);
+    overflow:hidden;
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(-2deg)}}
+  .phone img{display:block;width:100%}
+  .phone-glow{
+    position:absolute;inset:-40px;z-index:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(30,215,96,.25),transparent 65%);
+    filter:blur(20px);
+  }
+
+  /* ---------- Sections ---------- */
+  section{position:relative;z-index:2}
+  .sec-head{max-width:640px;margin-bottom:54px}
+  .sec-head .kicker{
+    font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--roxo);margin-bottom:14px;
+  }
+  .sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.08}
+  .sec-head p{color:var(--txt-dim);font-size:17px;margin-top:16px}
+
+  .features{padding:100px 0;border-top:1px solid var(--card-line)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{
+    background:var(--card);border:1px solid var(--card-line);border-radius:20px;
+    padding:30px 26px;transition:transform .2s ease,border-color .2s ease;
+  }
+  .feat:hover{transform:translateY(-5px);border-color:rgba(30,215,96,.4)}
+  .feat .ico{
+    width:48px;height:48px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(30,215,96,.1);margin-bottom:20px;
+  }
+  .feat:nth-child(even) .ico{background:rgba(168,85,247,.12)}
+  .feat .ico svg{width:24px;height:24px}
+  .feat h3{font-size:19px;font-weight:600;margin-bottom:9px}
+  .feat p{color:var(--txt-dim);font-size:15px}
+  .feat.wide{grid-column:span 3;display:flex;align-items:center;gap:36px;padding:32px 36px}
+  .feat.wide .ico{margin-bottom:0;flex-shrink:0;width:56px;height:56px}
+  .feat.wide div h3{margin-bottom:6px}
+
+  /* ---------- Split interface spotlight ---------- */
+  .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+  .split-phone{position:relative;display:flex;justify-content:center}
+  .split-list{display:flex;flex-direction:column;gap:8px}
+  .point{display:flex;gap:18px;padding:20px;border-radius:16px;transition:background .2s}
+  .point:hover{background:var(--card)}
+  .p-ico{
+    width:46px;height:46px;border-radius:12px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.04);border:1px solid var(--card-line);
+  }
+  .p-ico svg{width:22px;height:22px}
+  .point h4{font-family:'Sora';font-size:17px;font-weight:600;margin-bottom:5px}
+  .point p{color:var(--txt-dim);font-size:15px}
+
+  /* ---------- Showcase (screens) ---------- */
+  .showcase{padding:100px 0;border-top:1px solid var(--card-line);overflow:hidden}
+  .screens{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .screen{
+    width:240px;border:9px solid #1b1b1f;border-radius:34px;overflow:hidden;
+    background:#000;box-shadow:0 22px 50px rgba(0,0,0,.6);
+    transition:transform .25s ease;
+  }
+  .screen:hover{transform:translateY(-10px) scale(1.02)}
+  .screen img{display:block;width:100%}
+  .screen-cap{text-align:center;margin-top:16px;font-size:14px;color:var(--txt-dim);font-weight:500}
+  .screen-wrap{display:flex;flex-direction:column}
+  .screen-wrap:nth-child(2){transform:translateY(28px)}
+
+  /* ---------- How ---------- */
+  .how{padding:100px 0;border-top:1px solid var(--card-line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;padding:34px 26px 30px;background:var(--bg-soft);border:1px solid var(--card-line);border-radius:18px}
+  .step .num{
+    font-family:'Sora';font-weight:800;font-size:15px;
+    width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--neon),var(--roxo));color:#000;margin-bottom:18px;
+  }
+  .step h3{font-size:18px;font-weight:600;margin-bottom:8px}
+  .step p{color:var(--txt-dim);font-size:15px}
+
+  /* ---------- Genres ---------- */
+  .genres{padding:90px 0;border-top:1px solid var(--card-line)}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .chip{
+    border:1px solid var(--card-line);border-radius:30px;padding:11px 22px;
+    font-size:15px;color:var(--txt-dim);font-weight:500;transition:.2s;
+  }
+  .chip:hover{color:var(--txt);border-color:var(--neon);background:rgba(30,215,96,.06)}
+
+  /* ---------- CTA ---------- */
+  .cta-final{padding:110px 0;border-top:1px solid var(--card-line);text-align:center;position:relative}
+  .cta-final .glow{
+    position:absolute;inset:0;z-index:0;
+    background:radial-gradient(50% 70% at 50% 50%,rgba(30,215,96,.14),transparent 65%);
+  }
+  .cta-final .inner{position:relative;z-index:2}
+  .cta-final h2{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.05;max-width:760px;margin:0 auto}
+  .cta-final p{color:var(--txt-dim);font-size:18px;margin:22px auto 36px;max-width:480px}
+  .store-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .store-btn{
+    display:flex;align-items:center;gap:12px;
+    border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 24px;
+    transition:.2s;
+  }
+  .store-btn:hover{border-color:var(--neon);background:rgba(255,255,255,.03)}
+  .store-btn small{display:block;font-size:11px;color:var(--txt-dim)}
+  .store-btn b{font-family:'Sora';font-size:17px;font-weight:600}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--card-line);padding:40px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+  .foot p{color:var(--txt-dim);font-size:14px}
+  .foot .disc{font-size:12px;color:#5a5a63;max-width:560px;margin-top:6px}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:50px}
+    .phone{order:-1}
+    .split{grid-template-columns:1fr;gap:36px}
+    .feat-grid{grid-template-columns:1fr 1fr}
+    .feat.wide{grid-column:span 2;flex-direction:column;text-align:center;align-items:center}
+    .steps{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-burger{display:block}
+    .screen-wrap:nth-child(2){transform:none}
+  }
+  @media(max-width:560px){
+    .feat-grid{grid-template-columns:1fr}
+    .feat.wide{grid-column:span 1}
+    .hero-stats{gap:22px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <span class="ring"><span><i></i><i></i><i></i><i></i></span></span>
+    Onda<span class="grad-text">Music</span>
+  </div>
+  <div class="nav-links">
+    <a href="#interface">Interface</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#telas">Telas</a>
+    <a href="#como">Como funciona</a>
+    <a href="#generos">Gêneros</a>
+  </div>
+  <a href="#baixar" class="nav-cta">Instalar grátis</a>
+  <div class="nav-burger">☰</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="equalizer" id="eq"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Interface para YouTube • Android</span>
+      <h1>O YouTube vira<br><span class="grad-text">um player de música.</span></h1>
+      <p class="lead">O OndaMusic é uma interface personalizada que transforma o conteúdo do YouTube numa experiência de música de verdade: capas organizadas, player limpo, áudio 3D e cache offline pra ouvir depois.</p>
+      <div class="hero-actions">
+        <a href="#baixar" class="btn-primary">▶ Começar a ouvir</a>
+        <a href="#interface" class="btn-ghost">Ver a interface</a>
+      </div>
+      <div class="hero-stats">
+        <div class="s"><b>Sem anúncios</b><span>no caminho da música</span></div>
+        <div class="s"><b>Offline</b><span>cache pra ouvir depois</span></div>
+        <div class="s"><b>Áudio 3D</b><span>som imersivo</span></div>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="phone-glow"></div>
+      <div class="phone">
+        <img src="player.jpg" alt="Tela do player do OndaMusic tocando P do Pecado">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- INTERFACE SPOTLIGHT -->
+<section class="features" id="interface" style="border-top:none">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">A diferença está na interface</div>
+      <h2>O conteúdo é do YouTube. A experiência é outra.</h2>
+      <p>O OndaMusic não abre o vídeo: ele organiza o mesmo conteúdo numa interface pensada pra ouvir música. Tela limpa, controles de player de verdade e nada te tirando da faixa.</p>
+    </div>
+    <div class="split">
+      <div class="split-phone">
+        <div class="phone-glow"></div>
+        <div class="phone" style="animation:none;transform:rotate(0)">
+          <img src="player.jpg" alt="Interface do player do OndaMusic">
+        </div>
+      </div>
+      <div class="split-list">
+        <div class="point">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          <div><h4>Player no lugar do vídeo</h4><p>Capa grande, barra de progresso, repetir e aleatório. A música no centro, sem distração de vídeo.</p></div>
+        </div>
+        <div class="point">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div><h4>Capas organizadas na home</h4><p>Mixes, lançamentos e coletâneas em capas grandes, prontas pra dar play. Fácil de navegar com o dedo.</p></div>
+        </div>
+        <div class="point">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div><h4>Créditos de cada faixa</h4><p>Artista, visualizações, curtidas e data de publicação puxados direto da fonte. Você sabe o que está ouvindo.</p></div>
+        </div>
+        <div class="point">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg></div>
+          <div><h4>Áudio 3D e tela cheia</h4><p>Ative o som imersivo em 3D e curta a interface inteira dedicada à reprodução, do seu jeito.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="recursos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Tudo que você precisa</div>
+      <h2>Mais que um player. Uma experiência.</h2>
+      <p>Do play simples ao som imersivo em 3D, todos os recursos do OndaMusic foram pensados pra deixar o conteúdo do YouTube com cara de app de música.</p>
+    </div>
+    <div class="feat-grid">
+
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M19 5a9 9 0 010 14"/></svg></div>
+        <h3>Player completo</h3>
+        <p>Play, pause, repetição, modo aleatório e fila de reprodução. Controle total da sua música na palma da mão.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9"/><path d="M3 18h18"/><circle cx="12" cy="11" r="3"/></svg></div>
+        <h3>Áudio 3D imersivo</h3>
+        <p>Ative o modo 3D e sinta o som te envolver. Uma experiência diferente pra cada faixa que você curte.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></div>
+        <h3>Cache offline</h3>
+        <p>Guarde suas playlists em cache offline de músicas para ouvir depois, em qualquer lugar, sem gastar dados e sem depender de conexão.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>Busca rápida</h3>
+        <p>Encontre artistas, músicas e playlists em segundos. Digite e o OndaMusic acha o que você quer ouvir.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>
+        <h3>Favoritos e playlists</h3>
+        <p>Salve o que você gosta, monte suas playlists e tenha sua biblioteca sempre à mão pra voltar quando quiser.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Créditos da faixa</h3>
+        <p>Veja artista, visualizações, curtidas e data de lançamento de cada música. Conheça o que você está ouvindo.</p>
+      </div>
+
+      <div class="feat wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg></div>
+        <div>
+          <h3>Capas e playlists em destaque na home</h3>
+          <p>Abra o app e já encontre os mixes do momento, lançamentos e coletâneas organizadas em capas grandes, fáceis de navegar. Tudo pronto pra dar play.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase" id="telas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Por dentro do app</div>
+      <h2>Bonito, leve e simples de usar</h2>
+      <p>Três telas, uma experiência inteira: descobrir, ouvir e organizar a sua música.</p>
+    </div>
+    <div class="screens">
+      <div class="screen-wrap">
+        <div class="screen"><img src="home.jpg" alt="Tela inicial do OndaMusic com playlists de sertanejo"></div>
+        <div class="screen-cap">Início — descubra os hits</div>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen"><img src="player.jpg" alt="Tela do player tocando uma música ao vivo"></div>
+        <div class="screen-cap">Player — controle total</div>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen"><img src="playlist.jpg" alt="Tela de playlist Best Dance Music 2024"></div>
+        <div class="screen-cap">Playlist — cache e favoritos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Comece em 3 passos</div>
+      <h2>Da instalação ao primeiro play</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Instale o app</h3>
+        <p>Coloque o OndaMusic no seu Android em poucos segundos. É grátis e leve.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Encontre sua vibe</h3>
+        <p>Pesquise um artista ou escolha uma das playlists em destaque na tela inicial.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Dê play e curta</h3>
+        <p>Toque, salve nos favoritos ou guarde em cache pra ouvir offline depois. A onda é sua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENRES -->
+<section class="genres" id="generos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Pra todos os gostos</div>
+      <h2>Do sertanejo ao dance, tem onda pra cada momento</h2>
+    </div>
+    <div class="chips">
+      <span class="chip">Sertanejo</span>
+      <span class="chip">Top Sertanejo 2025</span>
+      <span class="chip">Ao Vivo</span>
+      <span class="chip">Pagode</span>
+      <span class="chip">Dance Music</span>
+      <span class="chip">Só Tops Verão</span>
+      <span class="chip">Mix do momento</span>
+      <span class="chip">Lançamentos</span>
+      <span class="chip">Autoral</span>
+      <span class="chip">As mais tocadas</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-final" id="baixar">
+  <div class="glow"></div>
+  <div class="wrap inner">
+    <h2>Pronto pra entrar na <span class="grad-text">onda</span>?</h2>
+    <p>Instale o OndaMusic e dê ao YouTube a interface de música que ele merece.</p>
+    <div class="store-row">
+      <a href="#" class="store-btn">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#1ed760"><path d="M3.6 2.1c-.3.3-.5.7-.5 1.3v17.2c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2z"/><path d="M16.3 15.9l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3z" fill="#a855f7"/><path d="M16.4 15.8L13 12.4 3.6 21.9c.4.4 1 .4 1.7.1z" fill="#1ed760"/><path d="M16.4 9L5.3 2.7c-.7-.4-1.3-.3-1.7.1L13 12.4z" fill="#0fb24a"/></svg>
+        <span><small>Disponível no</small><b>Google Play</b></span>
+      </a>
+      <a href="#" class="store-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#f4f4f6"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        <span><small>Instale o</small><b>app no Android</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand" style="font-size:18px">
+        <span class="ring" style="width:28px;height:28px"><span style="height:12px"><i></i><i></i><i></i><i></i></span></span>
+        Onda<span class="grad-text">Music</span>
+      </div>
+      <p class="disc">Site de demonstração do OndaMusic, uma interface personalizada para curtir conteúdo do YouTube. O conteúdo, capas e artistas exibidos pertencem aos seus respectivos donos.</p>
+    </div>
+    <p>© 2026 OndaMusic</p>
+  </div>
+</footer>
+
+<script>
+  // equalizer bars
+  const eq=document.getElementById('eq');
+  for(let i=0;i<40;i++){
+    const b=document.createElement('i');
+    b.style.animationDelay=(Math.random()*1.4)+'s';
+    b.style.animationDuration=(1+Math.random())+'s';
+    eq.appendChild(b);
+  }
+</script>
+</body>
+</html>
